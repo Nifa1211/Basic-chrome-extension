@@ -1,14 +1,204 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8"/>
   <title>Hello World</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #f2a7bb;
+      --blush:   #fce4ec;
+      --petal:   #f8bbd0;
+      --stem:    #a5d6a7;
+      --gold:    #ffd54f;
+      --text:    #5d3a4a;
+      --muted:   #b07a8e;
+      --white:   #fffafc;
+    }
+
+    body {
+      width: 280px;
+      font-family: 'Quicksand', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* ── petal top banner ── */
+    .banner {
+      background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 60%, #fff9fb 100%);
+      padding: 22px 20px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255,200,220,0.5) 0%, transparent 60%);
+    }
+
+    /* floating petals decoration */
+    .petals {
+      position: absolute; top: 0; right: 0;
+      width: 90px; height: 90px; pointer-events: none;
+    }
+    .petal {
+      position: absolute;
+      border-radius: 50% 0 50% 0;
+      opacity: 0.55;
+      animation: floatPetal 6s ease-in-out infinite alternate;
+    }
+    .p1 { width:22px; height:22px; background:var(--rose);  top:8px;  right:14px; animation-delay:0s; }
+    .p2 { width:16px; height:16px; background:var(--petal); top:26px; right:34px; animation-delay:-2s; }
+    .p3 { width:18px; height:18px; background:#f48fb1;      top:6px;  right:44px; animation-delay:-4s; }
+    .p4 { width:12px; height:12px; background:var(--rose);  top:40px; right:18px; animation-delay:-1s; }
+    @keyframes floatPetal {
+      from { transform: rotate(0deg) translateY(0); }
+      to   { transform: rotate(25deg) translateY(-5px); }
+    }
+
+    .flower-icon {
+      font-size: 36px; line-height: 1;
+      display: block; margin-bottom: 8px;
+      animation: sway 4s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    @keyframes sway {
+      0%,100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(4deg); }
+    }
+
+    .greeting {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.2;
+      position: relative; z-index: 1;
+    }
+    .greeting .name {
+      font-style: normal;
+      font-weight: 700;
+      color: #c2436a;
+    }
+    .subtext {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── input area ── */
+    .body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input {
+      flex: 1;
+      padding: 9px 13px;
+      border: 2px solid var(--petal);
+      border-radius: 30px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--blush);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    input::placeholder { color: var(--muted); }
+    input:focus {
+      border-color: var(--rose);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(242,167,187,0.2);
+    }
+
+    .go-btn {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border: none; border-radius: 50%; cursor: pointer;
+      background: linear-gradient(135deg, #f48fb1, #f06292);
+      font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(240,98,146,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .go-btn:hover  { transform: scale(1.1);  box-shadow: 0 6px 14px rgba(240,98,146,0.45); }
+    .go-btn:active { transform: scale(0.93); }
+
+    /* ── time of day pill ── */
+    .tod-pill {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      background: var(--blush);
+      border: 1.5px solid var(--petal);
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .tod-pill .tod-emoji { font-size: 15px; }
+
+    /* ── divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--petal), transparent);
+    }
+
+    /* ── footer ── */
+    .footer {
+      text-align: center;
+      font-size: 10px;
+      color: #d4a0b0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+  </style>
 </head>
 <body>
-  <h2 id="greet">Hello!</h2>
-  <input type="text" id="nameInput" placeholder="Enter your name">
 
-  <!-- Load JS at the END -->
+  <div class="banner">
+    <div class="petals">
+      <div class="petal p1"></div>
+      <div class="petal p2"></div>
+      <div class="petal p3"></div>
+      <div class="petal p4"></div>
+    </div>
+    <span class="flower-icon">🌸</span>
+    <div class="greeting">Hello, <span class="name" id="greet">friend</span>!</div>
+    <div class="subtext" id="subtext">lovely to see you ✨</div>
+  </div>
+
+  <div class="body">
+
+    <div class="tod-pill">
+      <span class="tod-emoji" id="todEmoji">☀️</span>
+      <span id="todLabel">Good morning</span>
+      &nbsp;·&nbsp;
+      <span id="clock">--:--</span>
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="nameInput" placeholder="What's your name? 🌷" maxlength="20"/>
+      <button class="go-btn" id="saveBtn">✓</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer">made with 🌸 just for you</div>
+
+  </div>
+
   <script src="popup.js"></script>
 </body>
 </html>

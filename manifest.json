@@ -4,12 +4,17 @@
   "version": "1.0",
   "description": "A simple Chrome extension.",
   "icons": {
-    "16": "icon16.png",
-    "48": "icon48.png",
-    "128": "icon128.png"
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png"
   },
   "action": {
-    "default_icon": "icon16.png",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "96": "icons/icon96.png"
+    },
     "default_popup": "popup.html"
-  }
+  },
+  "permissions": ["storage"]
 }
